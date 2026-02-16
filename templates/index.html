@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Analytics Upload</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 80px; }
+        input, button { font-size: 16px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>📊 Expense Analytics Dashboard</h1>
+
+    {% if error %}
+        <p style="color:red">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br><br>
+        <button type="submit">Upload and Analyze</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .filter-bar {
+            margin: 25px 0 35px 0;
+        }
+
+        .kpis {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .kpi {
+            background: white;
+            padding: 15px;
+            width: 16%;
+            border-radius: 8px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+        }
+
+        .charts {
+            display: flex;
+            justify-content: space-between;
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .chart-box {
+            background: #ffffff;
+            width: 32%;
+            padding: 18px;
+
+            border-radius: 8px;
+
+            /* subtle elevation */
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+
+            box-sizing: border-box;
+        }
+
+        .insights-box {
+            background: white;
+            margin: 35px auto;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.1);
+            width: 100%;
+        }
+
+        .insights-box ul {
+            list-style-position: inside;
+            text-align: center;   /* ✅ center insight text */
+            padding-left: 0;
+        }
+
+        footer {
+            margin-top: 35px;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>📊 Expense Analytics Dashboard</h1>
+
+<div class="filter-bar">
+    <form method="GET" action="{{ url_for('dashboard', filename=filename) }}">
+        <label><b>Filter by Category:</b></label>
+        <select name="category" onchange="this.form.submit()">
+            <option value="All">All</option>
+            {% for cat in categories %}
+                <option value="{{ cat }}" {% if cat == selected_category %}selected{% endif %}>
+                    {{ cat }}
+                </option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+
+<div class="kpis">
+    <div class="kpi"><h4>Total</h4>${{ total_expense }}</div>
+    <div class="kpi"><h4>Average</h4>${{ avg_expense }}</div>
+    <div class="kpi"><h4>Records</h4>{{ record_count }}</div>
+    <div class="kpi"><h4>Highest</h4>${{ max_expense }}</div>
+    <div class="kpi"><h4>Lowest</h4>${{ min_expense }}</div>
+    <div class="kpi">
+        <h4>Top Category</h4>
+        <div style="font-size:14px">{{ top_category }}</div>
+        ${{ top_category_amount }}
+    </div>
+</div>
+
+<div class="charts">
+    <div class="chart-box">{{ bar_chart|safe }}</div>
+    <div class="chart-box">{{ pie_chart|safe }}</div>
+    <div class="chart-box">{{ line_chart|safe }}</div>
+</div>
+
+<div class="insights-box">
+    <h3>🤖 AI Insights</h3>
+    <ul>
+        {% for insight in insights %}
+            <li>{{ insight }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<footer>
+    © {{ year }} Expense Analytics Dashboard
+</footer>
+
+</div>
+
+</body>
+</html>
